@@ -2,6 +2,12 @@
   <img src="assets/banner.png" alt="Avela Icons. Six looks for your Linux desktop." width="100%">
 </p>
 
+<div align="center">
+
+![The six packs one after the other: in colour, light, dark, glass, fine line and paper](docs/images/packs.gif)
+
+</div>
+
 <p align="center">
   <b>Six icon packs for your Linux desktop. Take the one you like, or all of them.</b>
 </p>

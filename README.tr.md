@@ -2,6 +2,12 @@
   <img src="assets/banner.png" alt="Avela Icons. Linux masaüstün için altı görünüm." width="100%">
 </p>
 
+<div align="center">
+
+![Altı paket sırayla: renkli, açık, koyu, cam, ince çizgi ve kâğıt](docs/images/packs.gif)
+
+</div>
+
 <p align="center">
   <b>Linux masaüstün için altı simge paketi. Beğendiğini al, istersen hepsini.</b>
 </p>

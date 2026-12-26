@@ -43,3 +43,10 @@ for r,(k,t) in enumerate(folders.PACKS.items()):
         with open(f'{R}/themes/{t}/192x192/places/folder.png','rb') as f: q=Image.open(io.BytesIO(folders.turned(f.read(),x,k))).convert('RGBA').convert('RGBa').resize((104,104),Image.LANCZOS).convert('RGBA')
         im.paste(q,(52+i*139,45+r*138),q)
 save(rounded(im),'folders.png',optimize=True)
+
+# the six packs one after the other, for the top of the README; a GIF knows only clear or solid, so the corners are cut hard
+films=[]
+for t in ('colour','light','dark','glass','line','paper'):
+    im=Image.open(OUT+t+'.webp').convert('RGBA').resize((1000,533),Image.LANCZOS); f=im.convert('RGB').quantize(255,dither=Image.Dither.FLOYDSTEINBERG)
+    f.paste(255,mask=im.getchannel('A').point(lambda a:255*(a<128))); films.append(f)
+save(films[0],'packs.gif',save_all=True,append_images=films[1:],duration=1800,loop=0,transparency=255,disposal=2,optimize=False)

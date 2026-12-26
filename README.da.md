@@ -2,6 +2,12 @@
   <img src="assets/banner.png" alt="Avela Icons. Seks udseender til dit Linux-skrivebord." width="100%">
 </p>
 
+<div align="center">
+
+![De seks pakker efter hinanden: i farver, lys, mørk, glas, fin streg og papir](docs/images/packs.gif)
+
+</div>
+
 <p align="center">
   <b>Seks ikonpakker til dit Linux-skrivebord. Tag den, du kan lide, eller dem alle.</b>
 </p>
