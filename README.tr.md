@@ -149,7 +149,7 @@ Her pakette aynı adlar var; paketi değiştirince hiçbir şey eksilmez:
 | **Programlar ve oyunlar** | 312 | 1.442 |
 | **Ayarlar ve kategoriler** | 83 | 231 |
 | **Klasörler ve yerler** | 82 | 153 |
-| **Dosya türleri** | 90 | 661 |
+| **Dosya türleri** | 89 | 661 |
 | **Aygıtlar** | 50 | 117 |
 | **Tepsi ve hava durumu** | 157 | 722 |
 | **Düğmeler ve menüler** | 375 | 2.106 |

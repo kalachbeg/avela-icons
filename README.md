@@ -149,7 +149,7 @@ Every pack has the same names, so you can change the pack and nothing goes missi
 | **Programs and games** | 312 | 1,442 |
 | **Settings and categories** | 83 | 231 |
 | **Folders and places** | 82 | 153 |
-| **File types** | 90 | 661 |
+| **File types** | 89 | 661 |
 | **Devices** | 50 | 117 |
 | **Tray and weather** | 157 | 722 |
 | **Buttons and menus** | 375 | 2,106 |
