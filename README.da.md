@@ -149,7 +149,7 @@ Alle pakker har de samme navne, så du kan skifte pakke, uden at noget mangler:
 | **Programmer og spil** | 312 | 1.442 |
 | **Indstillinger og kategorier** | 83 | 231 |
 | **Mapper og steder** | 82 | 153 |
-| **Filtyper** | 89 | 661 |
+| **Filtyper** | 90 | 661 |
 | **Enheder** | 50 | 117 |
 | **Statusområde og vejr** | 157 | 722 |
 | **Knapper og menuer** | 375 | 2.106 |
