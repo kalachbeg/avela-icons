@@ -1,0 +1,13 @@
+name: Problem
+description: Something does not work or looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: "What happens?", description: "What did you expect, and what happened instead? A picture helps. Look first that nothing private is on it." }
+    validations: { required: true }
+  - type: dropdown
+    attributes: { label: "Which pack?", options: ["Avela", "Avela Light", "Avela Dark", "Avela Glass", "Avela Paper", "Avela Fine line", "All of them"] }
+    validations: { required: true }
+  - type: input
+    attributes: { label: "Distribution and desktop", placeholder: "Fedora 44, GNOME 50" }
+    validations: { required: true }

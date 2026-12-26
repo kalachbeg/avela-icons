@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Avela Shell
+    url: https://github.com/kalachbeg/avela-shell/issues
+    about: Problems with the desktop itself belong there

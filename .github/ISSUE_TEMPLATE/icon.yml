@@ -1,0 +1,11 @@
+name: An icon is missing
+description: A program, folder or file without a picture in Avela's look
+labels: [enhancement]
+body:
+  - type: input
+    attributes: { label: "Which program, folder or file type?", placeholder: "Example: Krita" }
+    validations: { required: true }
+  - type: input
+    attributes: { label: "Its icon name", placeholder: "org.kde.krita", description: "It stands behind Icon= in the .desktop file of the program, in /usr/share/applications." }
+  - type: textarea
+    attributes: { label: "Link or picture", description: "Where can one see the logo?" }
