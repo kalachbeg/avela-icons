@@ -16,7 +16,8 @@ n=0
 for t in "${chosen[@]}"; do
   if ours "$icons/$t"; then
     rm -rf "${icons:?}/${t:?}"; echo "$t is gone"; n=$((n + 1))
-    old=$(find "$backup" -mindepth 1 -maxdepth 1 -name "$t.*" 2>/dev/null | sort | tail -n 1)
+    old=
+    if [ -d "$backup" ]; then old=$(find "$backup" -mindepth 1 -maxdepth 1 -name "$t.*" | sort | tail -n 1); fi
     if [ -n "$old" ]; then mv "$old" "$icons/$t"; echo "The folder $t from before is back"; fi
   elif [ -e "$icons/$t" ]; then
     echo "$t is not from here, it stays"
