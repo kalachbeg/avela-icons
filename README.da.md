@@ -1,13 +1,13 @@
 <p align="center">
-  <a href="README.md">English</a> | <a href="README.tr.md">Türkçe</a> | <b>Dansk</b>
-</p>
-
-<p align="center">
   <img src="assets/banner.png" alt="Avela Icons. Seks udseender til dit Linux-skrivebord." width="100%">
 </p>
 
 <p align="center">
   <b>Seks ikonpakker til dit Linux-skrivebord. Tag den, du kan lide, eller dem alle.</b>
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> | <a href="README.tr.md">Türkçe</a> | <b>Dansk</b>
 </p>
 
 <p align="center">

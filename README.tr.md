@@ -1,13 +1,13 @@
 <p align="center">
-  <a href="README.md">English</a> | <b>Türkçe</b> | <a href="README.da.md">Dansk</a>
-</p>
-
-<p align="center">
   <img src="assets/banner.png" alt="Avela Icons. Linux masaüstün için altı görünüm." width="100%">
 </p>
 
 <p align="center">
   <b>Linux masaüstün için altı simge paketi. Beğendiğini al, istersen hepsini.</b>
+</p>
+
+<p align="center">
+  <a href="README.md">English</a> | <b>Türkçe</b> | <a href="README.da.md">Dansk</a>
 </p>
 
 <p align="center">

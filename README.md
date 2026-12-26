@@ -1,13 +1,13 @@
 <p align="center">
-  <b>English</b> | <a href="README.tr.md">Türkçe</a> | <a href="README.da.md">Dansk</a>
-</p>
-
-<p align="center">
   <img src="assets/banner.png" alt="Avela Icons. Six looks for your Linux desktop." width="100%">
 </p>
 
 <p align="center">
   <b>Six icon packs for your Linux desktop. Take the one you like, or all of them.</b>
+</p>
+
+<p align="center">
+  <b>English</b> | <a href="README.tr.md">Türkçe</a> | <a href="README.da.md">Dansk</a>
 </p>
 
 <p align="center">
