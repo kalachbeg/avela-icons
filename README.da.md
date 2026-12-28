@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Avela Icons. Seks udseender til dit Linux-skrivebord." width="100%">
+  <img src="assets/banner.png" alt="Avela Icons. Seks sæt tøj til dit skrivebord. Firefox og papirkurven i hver pakke, med en kat og en ræv ovenpå." width="100%">
 </p>
 
 <div align="center">

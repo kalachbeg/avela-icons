@@ -1,31 +1,23 @@
 #!/usr/bin/env python3
-"""Draws assets/banner.png and assets/social-preview.png: the tile of the icons, one in the other through the colours of Avela.
-Needs rsvg-convert, Pillow and the font Adwaita Sans."""
-import io, os, re, subprocess
-from PIL import Image, ImageDraw
-R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); MARK=re.search(r' d="([^"]+)"',open(R+'/assets/logo.svg').read())[1]
-FAN=[('#5a3fd8','#4260ea'),('#2f6be6','#1f98e2'),('#1fa5dc','#17b8b4'),('#1fbf95','#6acb58'),('#f7cc2b','#ffa52e'),('#ff8f30','#fb5f38'),('#f2453b','#ee3560'),('#f6467f','#e53fa6'),('#d63fc0','#ac4ade'),('#8f48ea','#6a4af0'),('#5a3fd8','#4260ea')]
-LOGO=[(0,'#5a52ee'),(.2,'#1f98e2'),(.4,'#1fbf95'),(.6,'#f7cc2b'),(.78,'#ff8330'),(1,'#f23f66')]
-ROW=[('Colour','places/folder'),('Light','apps/firefox'),('Dark','apps/steam'),('Glass','apps/discord'),('Paper','apps/blender'),('Line','apps/org.kde.dolphin')]
-def nest(right,top,big,small):
-    d=o=''
-    for i,(c0,c1) in enumerate(FAN):
-        t=i/(len(FAN)-1); s=big*(small/big)**t
-        d+=f'<linearGradient id="f{i}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="{c0}"/><stop offset="1" stop-color="{c1}"/></linearGradient>'
-        o+=f'<rect x="{right-s:.1f}" y="{top}" width="{s:.1f}" height="{s:.1f}" rx="{s*.24:.1f}" fill="url(#f{i})"/>'
-    return d,o
-def make(out,w,h,f,logo,tx,ty,big,small,icons,r):
-    d,o=nest(*f); x,y,s=logo; stops=''.join(f'<stop offset="{a}" stop-color="{c}"/>' for a,c in LOGO)
-    svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}"><defs>{d}<linearGradient id="g" gradientUnits="userSpaceOnUse" x1="24" y1="170" x2="216" y2="120">{stops}</linearGradient></defs><rect width="{w}" height="{h}" fill="#12121b"/>{o}
-<path transform="translate({x} {y}) scale({s})" fill="url(#g)" d="{MARK}"/>
-<text x="{tx}" y="{ty}" font-family="Adwaita Sans" font-size="{big}" letter-spacing="{-big*.025}" fill="#fff"><tspan font-weight="700">Avela</tspan><tspan font-weight="300" fill="#e9e9f2" dx="{big*.22}">Icons</tspan></text>
-<text x="{tx+big*.04}" y="{ty+small*1.95}" font-family="Adwaita Sans" font-size="{small}" fill="#c9cbd8">Six looks for your Linux desktop.</text></svg>'''
-    im=Image.open(io.BytesIO(subprocess.run(['rsvg-convert','-w',str(w),'-h',str(h)],input=svg.encode(),capture_output=True,check=True).stdout)).convert('RGB')
-    n,left,top,step=icons
-    for i,(t,p) in enumerate(ROW):
-        q=Image.open(f'{R}/themes/Avela-{t}/192x192/{p}.png').convert('RGBA'); q=q.convert('RGBa').resize((n,n),Image.LANCZOS).convert('RGBA') if n!=192 else q; im.paste(q,(left+i*step,top),q)
-    if r: m=Image.new('L',(w*4,h*4)); ImageDraw.Draw(m).rounded_rectangle((0,0,w*4-1,h*4-1),r*4,fill=255); im.putalpha(m.resize((w,h),Image.LANCZOS))
-    im.save(out,optimize=True)
-if __name__=='__main__':
-    make(R+'/assets/banner.png',2560,720,(2780,-90,1160,330),(170,110,1.42),540,296,176,58,(132,546,470,162),56)
-    make(R+'/assets/social-preview.png',1280,640,(1600,-215,735,368),(64,140,.8),272,246,84,29,(78,278,368,94),0)
+"""Draws assets/banner.png and assets/social-preview.png: the sign on blue folds, and the same two icons in all six packs on a shelf of glass, with a cat on it.
+usage: tools/banner.py <folder of avela-shell>      its fonts and its cat are used. Needs rsvg-convert and ImageMagick."""
+import base64, os, re, subprocess, sys, tempfile
+R=os.path.dirname(os.path.dirname(os.path.abspath(__file__))); SHELL=os.path.abspath(sys.argv[1]) if len(sys.argv)>1 else sys.exit(__doc__); MARK=re.search(r' d="([^"]+)"',open(R+'/assets/logo.svg').read())[1]
+PACKS=('Colour','Light','Dark','Glass','Paper','Line'); ROWS=('apps/firefox','places/user-trash-full')
+def uri(f,*how): return 'data:image/png;base64,'+base64.b64encode(subprocess.run(['magick',f,*how,'png:-'],capture_output=True,check=True).stdout).decode()
+def make(out,w,h,logo,big,line,shelf,size,step,cats,r):
+    x,y,sw,sh=shelf; o=f'<rect x="{x}" y="{y+16}" width="{sw}" height="{sh}" rx="46" fill="#0b1450" opacity=".45" filter="url(#b)"/><rect x="{x}" y="{y}" width="{sw}" height="{sh}" rx="46" fill="#18236f" fill-opacity=".82"/><rect x="{x+1.5}" y="{y+1.5}" width="{sw-3}" height="{sh-3}" rx="44.500" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="3"/>'
+    left=x+(sw-step*5-size)/2; gap=(sh-2*size)/3
+    for j,n in enumerate(ROWS):
+        for i,p in enumerate(PACKS): o+=f'<image x="{left+i*step:.1f}" y="{y+gap+j*(size+gap):.1f}" width="{size}" height="{size}" href="{uri(f"{R}/themes/Avela-{p}/192x192/{n}.png")}"/>'
+    for name,frame,at,tall in cats: o+=f'<image x="{at}" y="{y-tall+tall/22:.1f}" width="{tall*204/144:.1f}" height="{tall}" href="{uri(f"{SHELL}/assets/pets/{name}.png","-crop",f"204x144+{204*frame}+0","+repage")}"/>'
+    (lx,ly,ls),(bx,by,bs),(tx,ty,ts)=logo,big,line
+    svg=f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}"><defs><clipPath id="c"><rect width="{w}" height="{h}" rx="{r}"/></clipPath><filter id="b" x="-.2" y="-1" width="1.4" height="3"><feGaussianBlur stdDeviation="26"/></filter>
+<linearGradient id="l" gradientUnits="userSpaceOnUse" x1="50" y1="30" x2="190" y2="215"><stop offset="0" stop-color="#4a6af0"/><stop offset="1" stop-color="#2639bd"/></linearGradient></defs>
+<g clip-path="url(#c)"><image width="{w}" height="{h}" preserveAspectRatio="xMidYMid slice" href="{uri(R+'/assets/ground.webp')}"/>{o}<path transform="translate({lx} {ly}) scale({ls})" d="{MARK}" fill="url(#l)"/>
+<g font-family="Bricolage Grotesque" fill="#141d5e"><text x="{bx}" y="{by}" font-size="{bs}" letter-spacing="{-bs*.028:.1f}"><tspan font-weight="700">Avela</tspan><tspan font-weight="400" dx="{bs*.2:.0f}">Icons</tspan></text><text x="{tx}" y="{ty}" font-size="{ts}" font-weight="500" letter-spacing="-1">Six outfits for your desktop.</text></g></g></svg>'''
+    with tempfile.TemporaryDirectory() as t:
+        open(t+'/f.conf','w').write(f'<?xml version="1.0"?><!DOCTYPE fontconfig SYSTEM "fonts.dtd"><fontconfig><dir>{SHELL}/assets/fonts</dir><cachedir>{t}</cachedir></fontconfig>'); open(t+'/a.svg','w').write(svg)
+        subprocess.run(['rsvg-convert','--unlimited','-o',out,t+'/a.svg'],env={**os.environ,'FONTCONFIG_FILE':t+'/f.conf'},check=True)
+make(R+'/assets/banner.png',2560,720,(130,130,1.05),(390,320,190),(150,476,80),(1420,278,1010,370),142,158,(('cat',12,1500,176),('fox',8,2120,176)),56)
+make(R+'/assets/social-preview.png',1280,640,(60,40,.75),(250,180,140),(76,288,56),(130,400,1020,210),84,156,(('cat',12,820,110),('fox',8,980,110)),0)

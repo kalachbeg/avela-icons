@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Avela Icons. Linux masaüstün için altı görünüm." width="100%">
+  <img src="assets/banner.png" alt="Avela Icons. Masaüstün için altı kıyafet. Firefox ve çöp kutusu her pakette, üstlerinde kedi ve tilki." width="100%">
 </p>
 
 <div align="center">
