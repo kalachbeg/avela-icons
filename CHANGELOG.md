@@ -11,4 +11,5 @@ The icons of [Avela Shell](https://github.com/kalachbeg/avela-shell) in a reposi
 - `folders.py` gives the folders of the first three packs another colour.
 - Fine line is drawn anew: one thin line, hollow inside and equally thick on programs, folders, files and devices.
 - In full colour more than thirty programs, among them WhatsApp, VS Code and Blender, are a white sign on the program's own colours. The terminal looks the same in every pack.
+- The bin is a bucket of frosted glass in full colour, whiter in Light and of graphite in Dark, and you see what is in it.
 - In full colour the settings are a gear folded from ribbons, the terminal has a new sign, Discord is red, GitHub purple, and Claude goes from black to its orange.

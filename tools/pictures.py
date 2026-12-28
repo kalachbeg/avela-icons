@@ -24,7 +24,7 @@ def save(im,name,**k): im.save(OUT+name,**k); print(name,im.size,os.path.getsize
 for t,w,at in PACKS:
     im=wall(w,1200,640,at); grid(im,t,WORDS,6,128,86,64,180,192); save(rounded(im),f'{t.lower()}.webp',quality=93,method=6)
 # what is in a pack: folders, settings, files, devices and programs side by side
-ALL='''places/folder places/folder-documents places/folder-music places/folder-pictures places/folder-videos places/folder-git places/folder-games places/folder-cloud places/network-workgroup places/user-trash
+ALL='''places/folder places/folder-documents places/folder-music places/folder-pictures places/folder-videos places/folder-git places/folder-games places/folder-cloud places/network-workgroup places/user-trash-full
 categories/preferences-avela-look categories/preferences-avela-network categories/preferences-avela-bluetooth categories/preferences-avela-sound categories/preferences-avela-screen categories/preferences-avela-power categories/preferences-desktop-font categories/preferences-security categories/preferences-system-time categories/preferences-desktop-accessibility
 mimetypes/viewpdf mimetypes/image mimetypes/audio-aac mimetypes/application-zip mimetypes/text-csv mimetypes/text-x-python mimetypes/text-javascript mimetypes/text-css mimetypes/font-otf mimetypes/x-office-presentation
 devices/tv devices/laptop devices/phone devices/printer devices/input-keyboard devices/input-mouse devices/audio-headphones devices/camera-photo devices/drive-harddisk-root devices/drive-removable-media-usb
@@ -34,7 +34,7 @@ im=Image.new('RGB',(1600,850),'#1b1a26'); grid(im,'Colour',ALL,10,96,58,53,154,1
 im=Image.new('RGB',(1600,850),'#1b1a26'); d=ImageDraw.Draw(im); d.rectangle((900,0,1600,850),fill='#eeeeea')
 for r,(t,_,_) in enumerate(PACKS):
     y=r*132+38; d.text((56,y+48),{'Colour':'Avela','Line':'Fine line'}.get(t,t),font=font(34,450),fill='#e9e9f2',anchor='lm')
-    for x0 in (270,970): grid(im,t,'places/folder apps/firefox apps/steam mimetypes/viewpdf places/user-trash'.split(),5,96,x0,y,120,0)
+    for x0 in (270,970): grid(im,t,'places/folder apps/firefox apps/steam mimetypes/viewpdf places/user-trash-full'.split(),5,96,x0,y,120,0)
 save(rounded(im),'grounds.png',optimize=True)
 # the colours a folder can have
 im=Image.new('RGB',(1600,470),'#1b1a26')
