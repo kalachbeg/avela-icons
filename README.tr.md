@@ -17,20 +17,20 @@
 </p>
 
 <p align="center">
-  <img alt="6 simge paketi" src="https://img.shields.io/badge/simge%20paketi-6-5a3fd8?style=flat-square&amp;labelColor=1b1a26">
-  <img alt="KDE | GNOME | diğerleri" src="https://img.shields.io/badge/Linux-KDE%20%7C%20GNOME%20%7C%20diğerleri-2f6be6?style=flat-square&amp;labelColor=1b1a26">
-  <img alt="288 program" src="https://img.shields.io/badge/program-288-139a80?style=flat-square&amp;labelColor=1b1a26">
-  <a href="LICENSE"><img alt="GPL-3.0" src="https://img.shields.io/badge/License-GPL--3.0-e8651f?style=flat-square&amp;labelColor=1b1a26"></a>
-  <a href="https://buymeacoffee.com/kalach"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%98%95-e8395f?style=flat-square&amp;labelColor=1b1a26"></a>
+  <img alt="6 simge paketi" src="https://img.shields.io/badge/simge%20paketi-6-2639bd?style=flat&amp;labelColor=141d5e">
+  <img alt="KDE | GNOME | diğerleri" src="https://img.shields.io/badge/Linux-KDE%20%7C%20GNOME%20%7C%20diğerleri-3247cc?style=flat&amp;labelColor=141d5e">
+  <img alt="288 program" src="https://img.shields.io/badge/program-288-3b55dc?style=flat&amp;labelColor=141d5e">
+  <a href="LICENSE"><img alt="GPL-3.0" src="https://img.shields.io/badge/License-GPL--3.0-3f5ae2?style=flat&amp;labelColor=141d5e"></a>
+  <a href="https://buymeacoffee.com/kalach"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%98%95-4a66ec?style=flat&amp;labelColor=141d5e"></a>
 </p>
 
 <p align="center">
-  <a href="#look"><kbd>&nbsp;Görünüm&nbsp;</kbd></a>&nbsp;
-  <a href="#install"><kbd>&nbsp;Kurulum&nbsp;</kbd></a>&nbsp;
-  <a href="#folders"><kbd>&nbsp;Klasör&nbsp;renkleri&nbsp;</kbd></a>&nbsp;
-  <a href="#inside"><kbd>&nbsp;İçindekiler&nbsp;</kbd></a>&nbsp;
-  <a href="#shell"><kbd>&nbsp;Avela&nbsp;Shell&nbsp;</kbd></a>&nbsp;
-  <a href="#wishes"><kbd>&nbsp;İstekler&nbsp;</kbd></a>
+  <a href="#look">Görünüm</a> &nbsp;·&nbsp;
+  <a href="#install">Kurulum</a> &nbsp;·&nbsp;
+  <a href="#folders">Klasör&nbsp;renkleri</a> &nbsp;·&nbsp;
+  <a href="#inside">İçindekiler</a> &nbsp;·&nbsp;
+  <a href="#shell">Avela&nbsp;Shell</a> &nbsp;·&nbsp;
+  <a href="#wishes">İstekler</a>
 </p>
 
 <a id="look"></a>

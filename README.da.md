@@ -17,20 +17,20 @@
 </p>
 
 <p align="center">
-  <img alt="6 ikonpakker" src="https://img.shields.io/badge/ikonpakker-6-5a3fd8?style=flat-square&amp;labelColor=1b1a26">
-  <img alt="KDE | GNOME | flere" src="https://img.shields.io/badge/Linux-KDE%20%7C%20GNOME%20%7C%20flere-2f6be6?style=flat-square&amp;labelColor=1b1a26">
-  <img alt="288 programmer" src="https://img.shields.io/badge/programmer-288-139a80?style=flat-square&amp;labelColor=1b1a26">
-  <a href="LICENSE"><img alt="GPL-3.0" src="https://img.shields.io/badge/License-GPL--3.0-e8651f?style=flat-square&amp;labelColor=1b1a26"></a>
-  <a href="https://buymeacoffee.com/kalach"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%98%95-e8395f?style=flat-square&amp;labelColor=1b1a26"></a>
+  <img alt="6 ikonpakker" src="https://img.shields.io/badge/ikonpakker-6-2639bd?style=flat&amp;labelColor=141d5e">
+  <img alt="KDE | GNOME | flere" src="https://img.shields.io/badge/Linux-KDE%20%7C%20GNOME%20%7C%20flere-3247cc?style=flat&amp;labelColor=141d5e">
+  <img alt="288 programmer" src="https://img.shields.io/badge/programmer-288-3b55dc?style=flat&amp;labelColor=141d5e">
+  <a href="LICENSE"><img alt="GPL-3.0" src="https://img.shields.io/badge/License-GPL--3.0-3f5ae2?style=flat&amp;labelColor=141d5e"></a>
+  <a href="https://buymeacoffee.com/kalach"><img alt="Buy me a coffee" src="https://img.shields.io/badge/Buy%20me%20a%20coffee-%E2%98%95-4a66ec?style=flat&amp;labelColor=141d5e"></a>
 </p>
 
 <p align="center">
-  <a href="#look"><kbd>&nbsp;Udseende&nbsp;</kbd></a>&nbsp;
-  <a href="#install"><kbd>&nbsp;Installation&nbsp;</kbd></a>&nbsp;
-  <a href="#folders"><kbd>&nbsp;Mappefarver&nbsp;</kbd></a>&nbsp;
-  <a href="#inside"><kbd>&nbsp;Indhold&nbsp;</kbd></a>&nbsp;
-  <a href="#shell"><kbd>&nbsp;Avela&nbsp;Shell&nbsp;</kbd></a>&nbsp;
-  <a href="#wishes"><kbd>&nbsp;Ønsker&nbsp;</kbd></a>
+  <a href="#look">Udseende</a> &nbsp;·&nbsp;
+  <a href="#install">Installation</a> &nbsp;·&nbsp;
+  <a href="#folders">Mappefarver</a> &nbsp;·&nbsp;
+  <a href="#inside">Indhold</a> &nbsp;·&nbsp;
+  <a href="#shell">Avela&nbsp;Shell</a> &nbsp;·&nbsp;
+  <a href="#wishes">Ønsker</a>
 </p>
 
 <a id="look"></a>

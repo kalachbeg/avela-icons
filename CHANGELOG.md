@@ -13,3 +13,5 @@ The icons of [Avela Shell](https://github.com/kalachbeg/avela-shell) in a reposi
 - In full colour more than thirty programs, among them WhatsApp, VS Code and Blender, are a white sign on the program's own colours. The terminal looks the same in every pack.
 - The bin is a bucket of frosted glass in full colour, whiter in Light and of graphite in Dark, and you see what is in it.
 - In full colour the settings are a gear folded from ribbons, the terminal has a new sign, Discord is red, GitHub purple, and Claude goes from black to its orange.
+- Rider has the black square of JetBrains behind its letters again, on the new gradient.
+- A sign of its own for removing programs, in all six packs.
