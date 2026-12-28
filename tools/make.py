@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Puts the six themes together. usage: make.py <built folder> <shell's color folder> <out>     update-from-shell.sh runs it
 <built folder> is what the shell's icons/build.py leaves in ~/.local/share. Needs Pillow with libimagequant."""
-import base64, colorsys, io, os, re, shutil, sys
+import base64, colorsys, io, os, re, shutil, subprocess, sys
 from concurrent.futures import ProcessPoolExecutor
 from PIL import Image
 HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,os.path.dirname(HERE)); sys.dont_write_bytecode=True
@@ -16,8 +16,12 @@ SAME={'folder-remote-open':'folder-remote','knetattach':'folder-remote','org.kde
 SKIP=re.compile(r'avela(?!-settings$)|start-here')      # signs of the shell itself; the start button keeps the one of your system
 GREY='#8a8791'      # thin signs, where nothing colours them: to be seen on light and on dark
 COLOUR={'blue':'#2f6be6','cyan':'#17a9c4','green':'#3f9d4c','yellow':'#e8b21f','orange':'#e8701f','red':'#d63a44','magenta':'#dc4f94','brown':'#8d6242'}
-def picture(svg):
-    with open(svg) as f: return Image.open(io.BytesIO(base64.b64decode(re.search('base64,([^"]+)"',f.read())[1]))).convert('RGBA')
+def picture(svg,n):
+    """the picture inside; the pack of fine lines is drawn in vectors, and those are sharp when they are drawn as large as they are needed"""
+    with open(svg) as f: m=re.search('base64,([^"]+)"',f.read())
+    return Image.open(io.BytesIO(base64.b64decode(m[1]) if m else subprocess.run(['rsvg-convert','-w',str(n),'-h',str(n),svg],capture_output=True,check=True).stdout)).convert('RGBA')
+def vector(svg):
+    with open(svg) as f: return "base64," not in f.read()
 def small(im,n):
     if im.width==n: return im
     im=im.convert('RGBa'); return (im.reduce(2) if im.width==2*n else im.resize((n,n),Image.LANCZOS)).convert('RGBA')
@@ -25,8 +29,10 @@ def write(im,p):
     im.quantize(256,method=Image.Quantize.LIBIMAGEQUANT).save(p,'PNG',optimize=True)
 def job(a):
     src,todo=a
-    im=picture(src)
-    for p,n in todo: write(small(im,n),p)
+    im=picture(src,todo[0][1])
+    for p,n in todo:
+        if im.width<n or im.width!=n and vector(src): im=picture(src,n)
+        write(small(im,n),p)
     return len(todo)
 def grey(svg): return re.sub('#([0-9a-f]{6})',lambda m:'#'+f"{round(sum(w*int(m[1][i:i+2],16) for w,i in ((.3,0),(.59,2),(.11,4)))):02x}"*3,svg)
 def theme(pack,built,engine,out):
@@ -54,7 +60,8 @@ def theme(pack,built,engine,out):
     # programs and settings
     b=f'{icons}/brands/{pack}'; settings={f[:-4] for f in os.listdir(f'{icons}/styles/{pack}/masters/preferences/scalable')}
     def brand(v,n,p): jobs.setdefault(f'{b}/{n if pack in DRAWN and n!=BIG else "scalable"}/{v}.svg',[]).append((p,n))
-    names=scan(b+'/scalable')
+    other={f[:-4] for kind in ('places','mimes','devices') for f in os.listdir(f'{icons}/styles/{pack}/masters/{kind}/scalable')}      # the fine lines have those among the programs as well
+    names=scan(b+'/scalable',lambda k:k not in other)
     for kind,part in (('apps',{k:v for k,v in names.items() if v not in settings}),('preferences',{k:v for k,v in names.items() if v in settings})): lay(part,kind,[size(n) for n in (*fine,BIG)],'png',brand)
     # folders, files, devices
     for kind in ('places','mimes','devices','apps'):

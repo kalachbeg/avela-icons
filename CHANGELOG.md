@@ -9,4 +9,6 @@ The icons of [Avela Shell](https://github.com/kalachbeg/avela-shell) in a reposi
 - Six packs: Avela in full colour, Light, Dark, Glass, Paper and Fine line, all with the same names.
 - An installer that needs no administrator password, and an uninstaller that removes only what the installer made.
 - `folders.py` gives the folders of the first three packs another colour.
+- Fine line is drawn anew: one thin line, hollow inside and equally thick on programs, folders, files and devices.
+- In full colour more than thirty programs, among them WhatsApp, VS Code and Blender, are a white sign on the program's own colours. The terminal looks the same in every pack.
 - In full colour the settings are a gear folded from ribbons, the terminal has a new sign, Discord is red, GitHub purple, and Claude goes from black to its orange.
